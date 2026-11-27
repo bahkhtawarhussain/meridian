@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Market",
+  "description": "Multi-vendor commercial e-commerce marketplace with live Firebase Firestore sync, Node.js Express REST APIs, Socket.IO real-time notifications and chat, multi-currency checkout, seller fulfillment hub, and admin business intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

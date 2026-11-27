@@ -1,0 +1,257 @@
+import type {
+  Category,
+  CurrencyCode,
+  LanguageCode,
+  Product,
+  TaxRule,
+  WarehouseLocation,
+  WarehouseStock,
+} from '../types/marketplace';
+
+export const EXCHANGE_RATES: Record<CurrencyCode, { rate: number; symbol: string; label: string }> = {
+  USD: { rate: 1, symbol: '$', label: 'USD' },
+  PKR: { rate: 278.5, symbol: 'Rs ', label: 'PKR' },
+  EUR: { rate: 0.92, symbol: '€', label: 'EUR' },
+  GBP: { rate: 0.79, symbol: '£', label: 'GBP' },
+};
+
+export function formatMoney(amountUsd: number, currency: CurrencyCode): string {
+  const cfg = EXCHANGE_RATES[currency] || EXCHANGE_RATES.USD;
+  const converted = amountUsd * cfg.rate;
+  if (currency === 'PKR') {
+    return `${cfg.symbol}${Math.round(converted).toLocaleString('en-US')}`;
+  }
+  return `${cfg.symbol}${converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+export const HERO_IMAGE_URL = '/src/assets/images/hero_marketplace_showcase_1795767477177.jpg';
+
+export const SEED_CATEGORIES: Category[] = [
+  { id: 'cat_all', name: 'All', nameUr: 'تمام', slug: 'all' },
+  { id: 'cat_audio', name: 'Audio & Tech', nameUr: 'آڈیو اور ٹیک', slug: 'audio' },
+  { id: 'cat_kitchen', name: 'Home & Living', nameUr: 'گھر اور رہائش', slug: 'home-living' },
+  { id: 'cat_apparel', name: 'Apparel', nameUr: 'ملبوسات', slug: 'apparel' },
+  { id: 'cat_lighting', name: 'Studio Gear', nameUr: 'اسٹوڈیو گیئر', slug: 'studio-gear' },
+  { id: 'cat_travel', name: 'Carry & Travel', nameUr: 'سفر اور بیگز', slug: 'carry-travel' },
+];
+
+export const SEED_WAREHOUSES: WarehouseLocation[] = [
+  { id: 'wh_khi', name: 'Karachi Port Hub', city: 'Karachi', code: 'KHI-01' },
+  { id: 'wh_lhr', name: 'Lahore Central Hub', city: 'Lahore', code: 'LHR-02' },
+  { id: 'wh_isb', name: 'Islamabad North Hub', city: 'Islamabad', code: 'ISB-03' },
+];
+
+export const SEED_TAX_RULES: TaxRule[] = [
+  { id: 'tax_standard_gst', name: 'Standard Marketplace VAT / GST', region: 'National', ratePct: 8.5, active: true },
+  { id: 'tax_digital_service', name: 'Platform Fulfillment Levy', region: 'Metro', ratePct: 1.5, active: true },
+];
+
+export const SEED_PRODUCTS: Product[] = [
+  {
+    id: 'prod_headphones_s1',
+    sku: 'MRD-AUD-101',
+    title: 'Aether S1 Wireless Studio Headphones',
+    titleUr: 'ایتھر ایس 1 وائرلیس اسٹوڈیو ہیڈ فونز',
+    description:
+      'Active noise-cancelling reference headphones machined from anodized aluminum with 45-hour battery life, lossless USB-C DAC mode, and breathable memory foam earcups.',
+    category: 'Audio & Tech',
+    vendorId: 'vendor_nordic_acoustics',
+    vendorName: 'Nordic Acoustics',
+    priceUsd: 249.0,
+    costUsd: 138.0,
+    totalStock: 34,
+    imageUrl: '/src/assets/images/product_studio_headphones_1795767477070.jpg',
+    isBundle: false,
+    subscriptionEligible: false,
+    subscriptionDiscountPct: 0,
+    rating: 4.9,
+    reviewCount: 128,
+  },
+  {
+    id: 'prod_kettle_k2',
+    sku: 'MRD-KIT-204',
+    title: 'Kettler Precision Pour-Over Kettle',
+    titleUr: 'کیٹلر پریسیژن پور اوور کیتلی',
+    description:
+      'Variable-temperature 0.9L matte charcoal gooseneck kettle with solid walnut handle, PID degree-hold controller, and calibrated flow restrictor for specialty extraction.',
+    category: 'Home & Living',
+    vendorId: 'vendor_atelier_hearth',
+    vendorName: 'Atelier Hearth',
+    priceUsd: 165.0,
+    costUsd: 92.0,
+    totalStock: 21,
+    imageUrl: '/src/assets/images/product_espresso_kettle_1795767477816.jpg',
+    isBundle: false,
+    subscriptionEligible: true,
+    subscriptionDiscountPct: 10,
+    rating: 4.8,
+    reviewCount: 94,
+  },
+  {
+    id: 'prod_overshirt_m4',
+    sku: 'MRD-APP-309',
+    title: 'Heavyweight Merino Tailored Overshirt',
+    titleUr: 'ہیوی ویٹ میرینو وول اوور شرٹ',
+    description:
+      '380gsm ethically sourced Australian merino wool twill overshirt finished with natural horn buttons, internal passport pocket, and double-needle felled seams.',
+    category: 'Apparel',
+    vendorId: 'vendor_loom_foundry',
+    vendorName: 'Loom & Foundry',
+    priceUsd: 185.0,
+    costUsd: 88.0,
+    totalStock: 16,
+    imageUrl: '/src/assets/images/product_merino_overshirt_1795767477814.jpg',
+    isBundle: false,
+    subscriptionEligible: false,
+    subscriptionDiscountPct: 0,
+    rating: 4.7,
+    reviewCount: 62,
+  },
+  {
+    id: 'prod_lamp_l7',
+    sku: 'MRD-STU-412',
+    title: 'Helios Anodized Architectural Desk Lamp',
+    titleUr: 'ہیلیوس آرکیٹیکچرل ڈیسک لیمپ',
+    description:
+      'Cantilevered solid brushed aluminum task light with CRI 97+ warm-to-daylight stepless dimming, precision friction hinge, and weighted steel base.',
+    category: 'Studio Gear',
+    vendorId: 'vendor_nordic_acoustics',
+    vendorName: 'Nordic Acoustics',
+    priceUsd: 210.0,
+    costUsd: 112.0,
+    totalStock: 9,
+    imageUrl: '/src/assets/images/product_desk_lamp_1795767478869.jpg',
+    isBundle: false,
+    subscriptionEligible: false,
+    subscriptionDiscountPct: 0,
+    rating: 4.9,
+    reviewCount: 51,
+  },
+  {
+    id: 'prod_weekender_w9',
+    sku: 'MRD-TRV-518',
+    title: 'Full-Grain Saddle Leather Weekender',
+    titleUr: 'فل گرین لیدر ویک اینڈر بیگ',
+    description:
+      'Vegetable-tanned full-grain cowhide travel duffel with solid sand-cast brass hardware, YKK Excella zippers, and padded 16-inch laptop compartment.',
+    category: 'Carry & Travel',
+    vendorId: 'vendor_loom_foundry',
+    vendorName: 'Loom & Foundry',
+    priceUsd: 340.0,
+    costUsd: 185.0,
+    totalStock: 0,
+    imageUrl: '/src/assets/images/product_leather_weekender_1795767478056.jpg',
+    isBundle: false,
+    subscriptionEligible: false,
+    subscriptionDiscountPct: 0,
+    rating: 4.9,
+    reviewCount: 79,
+  },
+  {
+    id: 'prod_bundle_desk',
+    sku: 'MRD-BND-901',
+    title: 'Focus Desk Bundle — Headphones + Task Lamp',
+    titleUr: 'فوکس ڈیسک بنڈل — ہیڈ فونز اور لیمپ',
+    description:
+      'Combined workspace bundle pairing the Aether S1 Studio Headphones and Helios Architectural Desk Lamp at 12% savings with unified multi-warehouse dispatch.',
+    category: 'Studio Gear',
+    vendorId: 'vendor_nordic_acoustics',
+    vendorName: 'Nordic Acoustics',
+    priceUsd: 405.0,
+    costUsd: 250.0,
+    totalStock: 12,
+    imageUrl: HERO_IMAGE_URL,
+    isBundle: true,
+    subscriptionEligible: true,
+    subscriptionDiscountPct: 10,
+    rating: 5.0,
+    reviewCount: 38,
+  },
+];
+
+export const SEED_WAREHOUSE_STOCK: WarehouseStock[] = [
+  { id: 'ws_headphones_khi', productId: 'prod_headphones_s1', warehouseId: 'wh_khi', warehouseName: 'Karachi Port Hub', vendorId: 'vendor_nordic_acoustics', quantity: 14 },
+  { id: 'ws_headphones_lhr', productId: 'prod_headphones_s1', warehouseId: 'wh_lhr', warehouseName: 'Lahore Central Hub', vendorId: 'vendor_nordic_acoustics', quantity: 12 },
+  { id: 'ws_headphones_isb', productId: 'prod_headphones_s1', warehouseId: 'wh_isb', warehouseName: 'Islamabad North Hub', vendorId: 'vendor_nordic_acoustics', quantity: 8 },
+  { id: 'ws_kettle_khi', productId: 'prod_kettle_k2', warehouseId: 'wh_khi', warehouseName: 'Karachi Port Hub', vendorId: 'vendor_atelier_hearth', quantity: 11 },
+  { id: 'ws_kettle_lhr', productId: 'prod_kettle_k2', warehouseId: 'wh_lhr', warehouseName: 'Lahore Central Hub', vendorId: 'vendor_atelier_hearth', quantity: 10 },
+  { id: 'ws_overshirt_lhr', productId: 'prod_overshirt_m4', warehouseId: 'wh_lhr', warehouseName: 'Lahore Central Hub', vendorId: 'vendor_loom_foundry', quantity: 9 },
+  { id: 'ws_overshirt_isb', productId: 'prod_overshirt_m4', warehouseId: 'wh_isb', warehouseName: 'Islamabad North Hub', vendorId: 'vendor_loom_foundry', quantity: 7 },
+  { id: 'ws_lamp_khi', productId: 'prod_lamp_l7', warehouseId: 'wh_khi', warehouseName: 'Karachi Port Hub', vendorId: 'vendor_nordic_acoustics', quantity: 5 },
+  { id: 'ws_lamp_isb', productId: 'prod_lamp_l7', warehouseId: 'wh_isb', warehouseName: 'Islamabad North Hub', vendorId: 'vendor_nordic_acoustics', quantity: 4 },
+  { id: 'ws_weekender_khi', productId: 'prod_weekender_w9', warehouseId: 'wh_khi', warehouseName: 'Karachi Port Hub', vendorId: 'vendor_loom_foundry', quantity: 0 },
+  { id: 'ws_bundle_khi', productId: 'prod_bundle_desk', warehouseId: 'wh_khi', warehouseName: 'Karachi Port Hub', vendorId: 'vendor_nordic_acoustics', quantity: 12 },
+];
+
+export const UI_COPY: Record<LanguageCode, Record<string, string>> = {
+  en: {
+    brand: 'Meridian',
+    navShowroom: '3D Studio',
+    navCatalog: 'Catalog',
+    navOrders: 'Orders',
+    navSeller: 'Seller Hub',
+    navAdmin: 'Admin',
+    inspectIn3D: 'Inspect in 3D',
+    bag: 'Bag',
+    searchPlaceholder: 'Search products, SKUs, or vendors...',
+    heroKicker: 'Multi-Vendor Commercial Marketplace',
+    heroTitle: 'Precision tools for studio, home, and daily carry.',
+    heroSubtitle:
+      'Verified independent makers with multi-warehouse fulfillment, real-time order tracking, and bilingual commercial checkout.',
+    exploreCatalog: 'Browse Collection',
+    askAiConcierge: 'Ask AI Concierge',
+    featuredTitle: 'Curated Marketplace Catalog',
+    addToBag: 'Add to Bag',
+    outOfStock: 'Out of Stock',
+    notifyBackInStock: 'Notify When Restocked',
+    inStock: 'In Stock',
+    lowStock: 'Low Stock',
+    bundleLabel: 'Bundle',
+    signInGoogle: 'Sign in with Google',
+    signOut: 'Sign out',
+    loyaltyPoints: 'Loyalty Points',
+    liveChat: 'Live Support',
+    notifications: 'Alerts',
+    checkout: 'Checkout',
+    subtotal: 'Subtotal',
+    tax: 'Estimated Tax',
+    total: 'Total',
+    placeOrder: 'Place Order',
+    codAvailable: 'Cash on Delivery & Card Accepted',
+  },
+  ur: {
+    brand: 'میریڈین',
+    navShowroom: '3D اسٹوڈیو',
+    navCatalog: 'کیٹلاگ',
+    navOrders: 'آرڈرز',
+    navSeller: 'سیلر ہب',
+    navAdmin: 'ایڈمن',
+    inspectIn3D: '3D میں دیکھیں',
+    bag: 'بیگ',
+    searchPlaceholder: 'مصنوعات، ایس کے یو یا فروخت کنندہ تلاش کریں...',
+    heroKicker: 'ملٹی وینڈر کمرشل مارکیٹ پلیس',
+    heroTitle: 'اسٹوڈیو، گھر اور روزمرہ استعمال کے لیے معیاری مصنوعات۔',
+    heroSubtitle:
+      'تصدیق شدہ فروخت کنندگان، ملٹی ویئرہاؤس ترسیل، لائیو آرڈر ٹریکنگ اور دو لسانی چیک آؤٹ۔',
+    exploreCatalog: 'کیٹلاگ دیکھیں',
+    askAiConcierge: 'اے آئی معاون سے پوچھیں',
+    featuredTitle: 'منتخب مارکیٹ پلیس کیٹلاگ',
+    addToBag: 'بیگ میں شامل کریں',
+    outOfStock: 'اسٹاک ختم',
+    notifyBackInStock: 'اسٹاک آنے پر مطلع کریں',
+    inStock: 'دستیاب ہے',
+    lowStock: 'کم اسٹاک',
+    bundleLabel: 'بنڈل',
+    signInGoogle: 'گوگل سے سائن ان کریں',
+    signOut: 'سائن آؤٹ',
+    loyaltyPoints: 'لائلٹی پوائنٹس',
+    liveChat: 'لائیو سپورٹ',
+    notifications: 'اطلاعات',
+    checkout: 'چیک آؤٹ',
+    subtotal: 'ذیلی کل',
+    tax: 'ٹیکس',
+    total: 'کل رقم',
+    placeOrder: 'آرڈر مکمل کریں',
+    codAvailable: 'کیش آن ڈیلیوری اور کارڈ دستیاب ہے',
+  },
+};
